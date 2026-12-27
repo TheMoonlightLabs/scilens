@@ -1,0 +1,72 @@
+{
+  "dataset": "eu_dwd_brightsky_snapshot",
+  "source": "Deutscher Wetterdienst (DWD) via Bright Sky Open API (zero-key)",
+  "timestamp_utc": "2026-12-27T01:00:00+00:00",
+  "stations": [
+    {
+      "city": "Hamburg",
+      "station_name": "Hamburg-Fuhlsbuettel",
+      "dwd_station_id": "01975",
+      "wmo_station_id": "10147",
+      "temperature_c": 8.5,
+      "pressure_msl_hpa": 1009.0,
+      "relative_humidity_pct": 87,
+      "wind_speed_10_kmh": 27.7,
+      "wind_gust_60_kmh": 46.1,
+      "condition": "rain",
+      "query_url": "https://api.brightsky.dev/current_weather?lat=53.5511&lon=9.9937"
+    },
+    {
+      "city": "Berlin",
+      "station_name": "Berlin-Tempelhof",
+      "dwd_station_id": "00433",
+      "wmo_station_id": "10384",
+      "temperature_c": 7.6,
+      "pressure_msl_hpa": 1013.3,
+      "relative_humidity_pct": 92,
+      "wind_speed_10_kmh": 11.5,
+      "wind_gust_60_kmh": 23.8,
+      "condition": "dry",
+      "query_url": "https://api.brightsky.dev/current_weather?lat=52.52&lon=13.405"
+    },
+    {
+      "city": "Cologne",
+      "station_name": "Koeln/Bonn",
+      "dwd_station_id": "02667",
+      "wmo_station_id": "10513",
+      "temperature_c": 8.0,
+      "pressure_msl_hpa": 1019.2,
+      "relative_humidity_pct": 79,
+      "wind_speed_10_kmh": 19.4,
+      "wind_gust_60_kmh": 45.7,
+      "condition": "dry",
+      "query_url": "https://api.brightsky.dev/current_weather?lat=50.9375&lon=6.9603"
+    },
+    {
+      "city": "Frankfurt",
+      "station_name": "Frankfurt/Main-Weste",
+      "dwd_station_id": "01424",
+      "wmo_station_id": "L841",
+      "temperature_c": 7.9,
+      "pressure_msl_hpa": 1020.3,
+      "relative_humidity_pct": 82,
+      "wind_speed_10_kmh": 12.2,
+      "wind_gust_60_kmh": 25.2,
+      "condition": "dry",
+      "query_url": "https://api.brightsky.dev/current_weather?lat=50.1109&lon=8.6821"
+    },
+    {
+      "city": "Munich",
+      "station_name": "Muenchen-Stadt",
+      "dwd_station_id": "03379",
+      "wmo_station_id": "10865",
+      "temperature_c": 3.2,
+      "pressure_msl_hpa": 1022.0,
+      "relative_humidity_pct": 94,
+      "wind_speed_10_kmh": 6.1,
+      "wind_gust_60_kmh": 11.2,
+      "condition": "dry",
+      "query_url": "https://api.brightsky.dev/current_weather?lat=48.1351&lon=11.5820"
+    }
+  ]
+}
