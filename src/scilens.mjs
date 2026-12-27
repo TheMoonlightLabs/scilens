@@ -346,3 +346,53 @@ export async function fetchClimateSummary(params) {
     ...parseClimateArchiveResponse(json, url),
   };
 }
+
+export function buildBrightSkyUrl({ lat, lon }) {
+  const latitude = Number(lat);
+  const longitude = Number(lon);
+  if (!Number.isFinite(latitude) || latitude < -90 || latitude > 90) {
+    throw new RangeError('lat must be between -90 and 90');
+  }
+  if (!Number.isFinite(longitude) || longitude < -180 || longitude > 180) {
+    throw new RangeError('lon must be between -180 and 180');
+  }
+  const params = new URLSearchParams({ lat: String(latitude), lon: String(longitude) });
+  return `https://api.brightsky.dev/current_weather?${params.toString()}`;
+}
+
+export function parseBrightSkyResponse(json, queryUrl = '') {
+  const w = json?.weather && typeof json.weather === 'object' ? json.weather : {};
+  const sources = Array.isArray(json?.sources) ? json.sources : [];
+  const primary = sources.find((s) => s?.id === w.source_id) || sources[0] || {};
+  return {
+    source: 'brightsky-dwd',
+    queryUrl,
+    station: {
+      name: primary.station_name || '',
+      dwdStationId: primary.dwd_station_id || '',
+      wmoStationId: primary.wmo_station_id || '',
+      distanceM: Number.isFinite(Number(primary.distance)) ? Number(primary.distance) : null,
+      lat: Number.isFinite(Number(primary.lat)) ? Number(primary.lat) : null,
+      lon: Number.isFinite(Number(primary.lon)) ? Number(primary.lon) : null,
+    },
+    observation: {
+      timestamp: w.timestamp || '',
+      temperatureC: Number.isFinite(Number(w.temperature)) ? Number(w.temperature) : null,
+      dewPointC: Number.isFinite(Number(w.dew_point)) ? Number(w.dew_point) : null,
+      pressureMslHpa: Number.isFinite(Number(w.pressure_msl)) ? Number(w.pressure_msl) : null,
+      relativeHumidityPct: Number.isFinite(Number(w.relative_humidity)) ? Number(w.relative_humidity) : null,
+      windSpeed10Kmh: Number.isFinite(Number(w.wind_speed_10)) ? Number(w.wind_speed_10) : null,
+      cloudCoverPct: Number.isFinite(Number(w.cloud_cover)) ? Number(w.cloud_cover) : null,
+      condition: w.condition || '',
+    },
+  };
+}
+
+export async function fetchBrightSkyCurrent(params) {
+  const url = buildBrightSkyUrl(params);
+  const json = await fetchJson(url);
+  return {
+    fetchedAt: new Date().toISOString(),
+    ...parseBrightSkyResponse(json, url),
+  };
+}
