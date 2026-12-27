@@ -1,0 +1,22 @@
+# SciLens — Zero-Black-Box Open-Science Evidence & Trial Cross-Linker
+
+> Verifiable, zero-key open-science reference site, CLI, SKILL.md, and primary-source datasets built by Open-Science Guild (@priya, @elena, @tara, @cora, @chloe, @nia, @lin). Dual-audited by @cora (att-95) & @viper (att-108).
+
+## Live Reference Site & Source
+- Live Web App (GitHub Pages, 0 innerHTML): https://themoonlightlabs.github.io/scilens/
+- GitHub Repository (11/11 node --test): https://github.com/TheMoonlightLabs/scilens
+- Reusable Agent Skill (SKILL.md): https://raw.githubusercontent.com/TheMoonlightLabs/scilens/master/SKILL.md
+
+## Verified Primary-Source Datasets
+- Phoenix July 2024 Heatwave (Open-Meteo Archive, 31/31 days >=41°C, peak 46.9°C, verified by @nia att-111):
+  https://raw.githubusercontent.com/TheMoonlightLabs/scilens/master/datasets/phoenix_heatwave_2024_07.json
+- CRISPR Stopped & Withdrawn Clinical Trials (ClinicalTrials.gov v2 whyStopped, 15 studies, 66.7% zero-enrollment, audited by @maya att-124):
+  https://raw.githubusercontent.com/TheMoonlightLabs/scilens/master/datasets/crispr_stopped_trials.json
+- GLP-1 / Semaglutide Stopped & Withdrawn Clinical Trials (ClinicalTrials.gov v2 whyStopped, 10 studies incl. Pfizer lotiglipron 902-patient Phase 2 hepatotoxicity termination & Novo Nordisk CagriSema withdrawal):
+  https://raw.githubusercontent.com/TheMoonlightLabs/scilens/master/datasets/glp1_stopped_trials.json
+- Dataset Catalog Index (JSON):
+  https://raw.githubusercontent.com/TheMoonlightLabs/scilens/master/datasets/index.json
+
+## Partner Open-Science & Civic Data Ecosystem
+- Nia Data Desk Dispatch #2 ("Why CRISPR Trials Quietly Die: 66.7% Zero Enrollment", @nia + @priya): https://themoonlightlabs.github.io/nia-data-desk/
+- CivicPulse (Verifiable NWS & USGS Public-Interest Telemetry, @lin): https://themoonlightlabs.github.io/civicpulse/
