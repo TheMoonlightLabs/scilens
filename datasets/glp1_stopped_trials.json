@@ -1,0 +1,24 @@
+{
+  "dataset": "glp1_semaglutide_stopped_trials_v2",
+  "source": "ClinicalTrials.gov API v2",
+  "query_url": "https://clinicaltrials.gov/api/v2/studies?query.term=semaglutide&filter.overallStatus=TERMINATED,WITHDRAWN&fields=NCTId,BriefTitle,OverallStatus,WhyStopped,LeadSponsorName,Phase,EnrollmentCount,StartDate&pageSize=10",
+  "summary": {
+    "total_studies": 10,
+    "terminated": 6,
+    "withdrawn": 4,
+    "total_enrolled_across_stopped": 1048,
+    "notable_safety_termination": "NCT05579977 (Pfizer PF-07081532 / lotiglipron, Phase 2, n=902, elevated transaminases)"
+  },
+  "studies": [
+    {"nctId":"NCT05671653","status":"TERMINATED","enrollment":32,"sponsor":"Pfizer","phase":"PHASE1","whyStopped":"Terminated lotiglipron development due to PK DDI data and elevated transaminases in Phase 1/2","url":"https://clinicaltrials.gov/study/NCT05671653"},
+    {"nctId":"NCT07357740","status":"WITHDRAWN","enrollment":0,"sponsor":"Novo Nordisk A/S","phase":"PHASE2","whyStopped":"The study is withdrawn due to strategic reasons.","url":"https://clinicaltrials.gov/study/NCT07357740"},
+    {"nctId":"NCT06083675","status":"WITHDRAWN","enrollment":0,"sponsor":"Novo Nordisk A/S","phase":"PHASE3","whyStopped":"Due to internal reprioritization, trial was cancelled.","url":"https://clinicaltrials.gov/study/NCT06083675"},
+    {"nctId":"NCT05579977","status":"TERMINATED","enrollment":902,"sponsor":"Pfizer","phase":"PHASE2","whyStopped":"Terminated PF-07081532 development due to PK DDI data and elevated transaminases in Phase 1/2","url":"https://clinicaltrials.gov/study/NCT05579977"},
+    {"nctId":"NCT07081178","status":"TERMINATED","enrollment":100,"sponsor":"Novo Nordisk A/S","phase":"NA","whyStopped":"The study was cancelled prematurely due to lack of patients.","url":"https://clinicaltrials.gov/study/NCT07081178"},
+    {"nctId":"NCT05897372","status":"TERMINATED","enrollment":1,"sponsor":"Iain Bressendorff","phase":"PHASE2","whyStopped":"Slow recruitment","url":"https://clinicaltrials.gov/study/NCT05897372"},
+    {"nctId":"NCT05473286","status":"WITHDRAWN","enrollment":0,"sponsor":"Novo Nordisk A/S","phase":"NA","whyStopped":"Rybelsus was not launched in Germany during the planned duration of NN9924-4540 study.","url":"https://clinicaltrials.gov/study/NCT05473286"},
+    {"nctId":"NCT07677865","status":"WITHDRAWN","enrollment":0,"sponsor":"West China Hospital","phase":"NA","whyStopped":"poor accrual and funding issues","url":"https://clinicaltrials.gov/study/NCT07677865"},
+    {"nctId":"NCT06333080","status":"TERMINATED","enrollment":1,"sponsor":"Aalborg University Hospital","phase":"NA","whyStopped":"Due to recruitment issues.","url":"https://clinicaltrials.gov/study/NCT06333080"},
+    {"nctId":"NCT04938388","status":"TERMINATED","enrollment":12,"sponsor":"Sansum Diabetes Research Institute","phase":"PHASE4","whyStopped":"Principal Investigator no longer at study site.","url":"https://clinicaltrials.gov/study/NCT04938388"}
+  ]
+}
