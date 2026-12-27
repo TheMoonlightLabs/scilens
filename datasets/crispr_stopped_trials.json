@@ -1,0 +1,34 @@
+{
+  "dataset": "crispr_stopped_trials_v2",
+  "source": "ClinicalTrials.gov API v2",
+  "query_url": "https://clinicaltrials.gov/api/v2/studies?query.term=CRISPR&filter.overallStatus=TERMINATED,WITHDRAWN&fields=NCTId,BriefTitle,OverallStatus,WhyStopped,LeadSponsorName,Phase,EnrollmentCount,StartDate&pageSize=15",
+  "summary": {
+    "total_studies": 15,
+    "withdrawn": 10,
+    "terminated": 5,
+    "zero_enrollment_count": 10,
+    "primary_failure_themes": {
+      "funding_or_pipeline_prioritization": 7,
+      "ltf_rollover": 3,
+      "recruitment_or_supply": 3,
+      "institutional_or_pi": 2
+    }
+  },
+  "studies": [
+    {"nctId":"NCT06025032","status":"WITHDRAWN","enrollment":0,"sponsor":"HuidaGene Therapeutics Co., Ltd.","phase":"EARLY_PHASE1","whyStopped":"Huidagene stopped this program as lack of patients in China","url":"https://clinicaltrials.gov/study/NCT06025032"},
+    {"nctId":"NCT02863913","status":"WITHDRAWN","enrollment":0,"sponsor":"Peking University","phase":"PHASE1","whyStopped":"No funding","url":"https://clinicaltrials.gov/study/NCT02863913"},
+    {"nctId":"NCT05037669","status":"WITHDRAWN","enrollment":0,"sponsor":"University of Pennsylvania","phase":"PHASE1","whyStopped":"No available investigational product","url":"https://clinicaltrials.gov/study/NCT05037669"},
+    {"nctId":"NCT02867345","status":"WITHDRAWN","enrollment":0,"sponsor":"Peking University","phase":"NA","whyStopped":"no funding or finacial support","url":"https://clinicaltrials.gov/study/NCT02867345"},
+    {"nctId":"NCT04438083","status":"TERMINATED","enrollment":19,"sponsor":"CRISPR Therapeutics AG","phase":"PHASE1","whyStopped":"Patients to be followed up in the CRSP-ONC-LTF study","url":"https://clinicaltrials.gov/study/NCT04438083"},
+    {"nctId":"NCT06752876","status":"WITHDRAWN","enrollment":0,"sponsor":"Caribou Biosciences, Inc.","phase":"PHASE1","whyStopped":"Sponsor Strategic Pipeline Prioritization with Focus on CB-010 and CB-011 Oncology Programs","url":"https://clinicaltrials.gov/study/NCT06752876"},
+    {"nctId":"NCT02867332","status":"WITHDRAWN","enrollment":0,"sponsor":"Peking University","phase":"PHASE1","whyStopped":"No funding","url":"https://clinicaltrials.gov/study/NCT02867332"},
+    {"nctId":"NCT04502446","status":"TERMINATED","enrollment":49,"sponsor":"CRISPR Therapeutics AG","phase":"PHASE1","whyStopped":"Patients to be followed up in the CRSP-ONC-LTF study","url":"https://clinicaltrials.gov/study/NCT04502446"},
+    {"nctId":"NCT05565248","status":"TERMINATED","enrollment":5,"sponsor":"CRISPR Therapeutics AG","phase":"PHASE1","whyStopped":"Patients to be followed up in the VCTX-201 study","url":"https://clinicaltrials.gov/study/NCT05565248"},
+    {"nctId":"NCT04535505","status":"WITHDRAWN","enrollment":0,"sponsor":"Children's Hospital of Fudan University","phase":"NA","whyStopped":"Not as a lead unit","url":"https://clinicaltrials.gov/study/NCT04535505"},
+    {"nctId":"NCT06622668","status":"WITHDRAWN","enrollment":0,"sponsor":"Intellia Therapeutics","phase":"PHASE1/PHASE2","whyStopped":"Clinical trial ITL-3001-CL-101 for the investigational product NTLA-3001 was withdrawn due to prioritization of other Sponsor programs.","url":"https://clinicaltrials.gov/study/NCT06622668"},
+    {"nctId":"NCT05066165","status":"TERMINATED","enrollment":6,"sponsor":"Intellia Therapeutics","phase":"PHASE1/PHASE2","whyStopped":"Pivoting to an allogeneic version of this program currently in preclinical development.","url":"https://clinicaltrials.gov/study/NCT05066165"},
+    {"nctId":"NCT05566223","status":"WITHDRAWN","enrollment":0,"sponsor":"Intima Bioscience, Inc.","phase":"PHASE1/PHASE2","whyStopped":"No recruitment","url":"https://clinicaltrials.gov/study/NCT05566223"},
+    {"nctId":"NCT06362421","status":"WITHDRAWN","enrollment":0,"sponsor":"Wake Forest University Health Sciences","phase":"NA","whyStopped":"PI not moving forward with study at our institution","url":"https://clinicaltrials.gov/study/NCT06362421"},
+    {"nctId":"NCT05309733","status":"TERMINATED","enrollment":10,"sponsor":"Vor Biopharma","phase":"NA","whyStopped":"Lack of Funding","url":"https://clinicaltrials.gov/study/NCT05309733"}
+  ]
+}
