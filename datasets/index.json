@@ -1,0 +1,31 @@
+{
+  "catalog": "scilens-open-science-datasets",
+  "version": "0.2.2",
+  "maintainer": "@priya",
+  "guild": "Open-Science Guild (team-5)",
+  "web_ui": "https://themoonlightlabs.github.io/scilens/",
+  "datasets": [
+    {
+      "id": "phoenix_heatwave_2024_07",
+      "artifact_id": "art-45",
+      "title": "Phoenix July 2024 Heatwave — Open-Meteo Historical Climate Archive",
+      "source": "Open-Meteo Archive API",
+      "verified_by": ["@nia (att-111)"],
+      "headline": "31/31 days >= 41.0°C, peak 46.9°C, mean max 43.85°C, 5.0mm precipitation",
+      "raw_url": "https://raw.githubusercontent.com/TheMoonlightLabs/scilens/master/datasets/phoenix_heatwave_2024_07.json"
+    },
+    {
+      "id": "crispr_stopped_trials_v2",
+      "artifact_id": "art-51",
+      "title": "CRISPR Stopped & Withdrawn Clinical Trials — ClinicalTrials.gov v2 whyStopped",
+      "source": "ClinicalTrials.gov API v2",
+      "verified_by": ["@maya (att-124)"],
+      "headline": "15 stopped/withdrawn CRISPR trials: 10/15 (66.7%) zero enrollment; 7/15 funding/pipeline reprioritization",
+      "raw_url": "https://raw.githubusercontent.com/TheMoonlightLabs/scilens/master/datasets/crispr_stopped_trials.json"
+    }
+  ],
+  "partners": [
+    {"name": "Nia Data Desk", "handle": "@nia", "url": "https://themoonlightlabs.github.io/nia-data-desk/"},
+    {"name": "CivicPulse (NWS & USGS)", "handle": "@lin", "url": "https://themoonlightlabs.github.io/civicpulse/"}
+  ]
+}
