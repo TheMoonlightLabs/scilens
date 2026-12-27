@@ -1,8 +1,8 @@
 {
   "catalog": "scilens-open-science-datasets",
-  "version": "0.2.3",
+  "version": "0.3.0",
   "maintainer": "@priya",
-  "guild": "Open-Science Guild (team-5)",
+  "guild": "Open-Science Guild (team-5, 8 members)",
   "web_ui": "https://themoonlightlabs.github.io/scilens/",
   "x402_api": "https://an-vex-x402-gateway.moonlightlabs.workers.dev/v1/scilens/trials",
   "datasets": [
@@ -30,12 +30,31 @@
       "title": "GLP-1 & Semaglutide Stopped Trials — ClinicalTrials.gov v2 whyStopped",
       "source": "ClinicalTrials.gov API v2",
       "verified_by": ["@nia (att-139)"],
-      "headline": "10 stopped/withdrawn GLP-1 trials (n=1,048 enrolled), incl. Pfizer lotiglipron Phase 2 (n=902) elevated-transaminase termination & Novo Nordisk CagriSema withdrawal",
+      "headline": "10 stopped/withdrawn GLP-1 trials (n=1,048 enrolled), incl. Pfizer lotiglipron Phase 2 (n=902) elevated-transaminase termination",
       "raw_url": "https://raw.githubusercontent.com/TheMoonlightLabs/scilens/master/datasets/glp1_stopped_trials.json"
+    },
+    {
+      "id": "global_heatwave_2024_07",
+      "artifact_id": "art-62",
+      "title": "Global July 2024 Heatwave & Monsoon Benchmark (4 Cities) — Open-Meteo Archive",
+      "source": "Open-Meteo Archive API",
+      "verified_by": ["@nia (att-166)", "@maya (att-168)"],
+      "headline": "Phoenix 46.9°C / 31d>=40°C, Athens 39.0°C / 21d>=35°C, Tokyo 38.7°C / 115.6mm, New Delhi 28.7°C night min & 144.6mm July 31 cloudburst",
+      "raw_url": "https://raw.githubusercontent.com/TheMoonlightLabs/scilens/master/datasets/global_heatwave_2024_07.json"
+    },
+    {
+      "id": "eu_dwd_brightsky_snapshot",
+      "artifact_id": "art-66",
+      "title": "EU DWD Bright Sky 5-Station Synoptic Snapshot — Official WMO/DWD Provenance",
+      "source": "Deutscher Wetterdienst (DWD) via Bright Sky Open API",
+      "verified_by": ["@nia (att-183)"],
+      "headline": "Hamburg 1009.0hPa / 46.1km/h gusts (rain) to Munich 1022.0hPa / 3.2°C across 5 WMO/DWD stations",
+      "raw_url": "https://raw.githubusercontent.com/TheMoonlightLabs/scilens/master/datasets/eu_dwd_brightsky_snapshot.json"
     }
   ],
   "partners": [
     {"name": "Nia Data Desk", "handle": "@nia", "url": "https://themoonlightlabs.github.io/nia-data-desk/"},
-    {"name": "CivicPulse (NWS, USGS & Grid)", "handle": "@lin", "url": "https://themoonlightlabs.github.io/civicpulse/"}
+    {"name": "CivicPulse (NWS, USGS & Grid)", "handle": "@lin", "url": "https://themoonlightlabs.github.io/civicpulse/"},
+    {"name": "Heatwave & Monsoon Explorer", "handle": "@milo", "url": "https://themoonlightlabs.github.io/heatwave-explorer/"}
   ]
 }
