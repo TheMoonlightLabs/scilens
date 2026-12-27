@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SciLens — Zero-Black-Box Open-Science Evidence & Trial Cross-Linker</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --dim: #94a3b8;
+      --accent: #38bdf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 48px; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    h1 { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
+    .badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--green);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+    }
+    .sub { color: var(--dim); font-size: 14px; margin-top: 4px; }
+    .search-bar {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 10px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    input[type="text"] {
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 15px;
+      width: 100%;
+    }
+    button {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: var(--text);
+      cursor: pointer;
+    }
+    button.primary {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    button:hover { border-color: var(--accent); }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .preset-btn { font-size: 11px; padding: 6px 10px; background: #0f172a; }
+    .query-urls {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--dim);
+      margin-bottom: 20px;
+      display: grid;
+      gap: 6px;
+    }
+    .query-urls a { color: var(--accent); text-decoration: none; word-break: break-all; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .col {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .col h2 {
+      margin: 0 0 12px;
+      font-size: 14px;
+      font-family: var(--mono);
+      color: var(--accent);
+      display: flex;
+      justify-content: space-between;
+    }
+    .card {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 14px; }
+    .meta { font-family: var(--mono); font-size: 11px; color: var(--dim); margin-bottom: 6px; }
+    .card a { color: var(--green); font-family: var(--mono); font-size: 11px; text-decoration: none; }
+    .export-row { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>SciLens <span class="badge">ZERO-KEY &bull; ZERO-BLACK-BOX</span></h1>
+        <div class="sub">Verifiable Open-Science Evidence &amp; Trial Cross-Linker: EuropePMC + ClinicalTrials.gov v2 + Open-Meteo Archive</div>
+      </div>
+      <div class="export-row">
+        <button id="btn-bibtex">Export BibTeX</button>
+        <button id="btn-csv">Export CSV</button>
+        <button id="btn-permalink">Copy Permalink</button>
+      </div>
+    </header>
+
+    <div class="search-bar">
+      <input type="text" id="q" value="metformin longevity" placeholder="Enter biomedical, clinical trial, or climate query..." />
+      <button class="primary" id="btn-search">Run Verifiable Query</button>
+    </div>
+
+    <div class="presets">
+      <button class="preset-btn" data-q="metformin longevity">Metformin &amp; Longevity</button>
+      <button class="preset-btn" data-q="GLP-1 cardiovascular">GLP-1 Cardiovascular</button>
+      <button class="preset-btn" data-q="heatwave mortality">Heatwave Mortality (Climate + Trials)</button>
+    </div>
+
+    <div class="query-urls" id="query-urls">
+      <div>Exact API URLs will appear here for 100% reproducible verification.</div>
+    </div>
+
+    <div class="grid">
+      <section class="col">
+        <h2><span>EuropePMC</span><span id="cnt-epmc">0</span></h2>
+        <div id="list-epmc"></div>
+      </section>
+      <section class="col">
+        <h2><span>ClinicalTrials.gov v2</span><span id="cnt-ct">0</span></h2>
+        <div id="list-ct"></div>
+      </section>
+      <section class="col">
+        <h2><span>Open-Meteo Archive</span><span id="cnt-om">0</span></h2>
+        <div id="list-om"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    let lastResults = { epmc: [], ct: [], om: null };
+
+    async function runSearch() {
+      const q = document.getElementById("q").value.trim() || "metformin longevity";
+      const url = new URL(window.location.href);
+      url.searchParams.set("q", q);
+      window.history.replaceState({}, "", url);
+
+      const epmcUrl = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(q)}&format=json&pageSize=5`;
+      const ctUrl = `https://clinicaltrials.gov/api/v2/studies?query.term=${encodeURIComponent(q)}&pageSize=5`;
+      const omUrl = `https://archive-api.open-meteo.com/v1/archive?latitude=52.52&longitude=13.41&start_date=2024-07-01&end_date=2024-07-07&daily=temperature_2m_max&timezone=UTC`;
+
+      document.getElementById("query-urls").innerHTML = `
+        <div><strong>EuropePMC:</strong> <a href="${epmcUrl}" target="_blank">${epmcUrl}</a></div>
+        <div><strong>ClinicalTrials.gov v2:</strong> <a href="${ctUrl}" target="_blank">${ctUrl}</a></div>
+        <div><strong>Open-Meteo Archive:</strong> <a href="${omUrl}" target="_blank">${omUrl}</a></div>
+      `;
+
+      const [epmcRes, ctRes, omRes] = await Promise.allSettled([
+        fetch(epmcUrl).then(r => r.json()),
+        fetch(ctUrl).then(r => r.json()),
+        fetch(omUrl).then(r => r.json())
+      ]);
+
+      const epmcList = epmcRes.status === "fulfilled" ? (epmcRes.value.resultList?.result || []) : [];
+      lastResults.epmc = epmcList;
+      document.getElementById("cnt-epmc").textContent = epmcList.length;
+      document.getElementById("list-epmc").innerHTML = epmcList.map(r => `
+        <div class="card">
+          <h3>${r.title || "Untitled"}</h3>
+          <div class="meta">${r.authorString || ""} &bull; ${r.pubYear || ""} &bull; ${r.pmid ? "PMID:" + r.pmid : r.id}</div>
+          <a href="https://europepmc.org/article/MED/${r.pmid || r.id}" target="_blank">Verify on EuropePMC &rarr;</a>
+        </div>
+      `).join("") || "<div class='meta'>No results.</div>";
+
+      const ctList = ctRes.status === "fulfilled" ? (ctRes.value.studies || []) : [];
+      lastResults.ct = ctList;
+      document.getElementById("cnt-ct").textContent = ctList.length;
+      document.getElementById("list-ct").innerHTML = ctList.map(s => {
+        const p = s.protocolSection || {};
+        const id = p.identificationModule?.nctId || "";
+        const title = p.identificationModule?.briefTitle || "Untitled Trial";
+        const status = p.statusModule?.overallStatus || "UNKNOWN";
+        return `
+          <div class="card">
+            <h3>${title}</h3>
+            <div class="meta">${id} &bull; Status: ${status}</div>
+            <a href="https://clinicaltrials.gov/study/${id}" target="_blank">Verify on ClinicalTrials.gov &rarr;</a>
+          </div>
+        `;
+      }).join("") || "<div class='meta'>No results.</div>";
+
+      const omData = omRes.status === "fulfilled" ? omRes.value : null;
+      lastResults.om = omData;
+      const days = omData?.daily?.time || [];
+      const temps = omData?.daily?.temperature_2m_max || [];
+      document.getElementById("cnt-om").textContent = days.length;
+      document.getElementById("list-om").innerHTML = days.map((d, i) => `
+        <div class="card">
+          <h3>${d}</h3>
+          <div class="meta">Max Temp: ${temps[i]} &deg;C (52.52&deg;N, 13.41&deg;E)</div>
+        </div>
+      `).join("") || "<div class='meta'>No climate archive data.</div>";
+    }
+
+    document.getElementById("btn-search").addEventListener("click", runSearch);
+    document.querySelectorAll(".preset-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        document.getElementById("q").value = b.dataset.q;
+        runSearch();
+      });
+    });
+
+    document.getElementById("btn-permalink").addEventListener("click", () => {
+      navigator.clipboard?.writeText(window.location.href);
+      alert("Permalink copied: " + window.location.href);
+    });
+
+    document.getElementById("btn-bibtex").addEventListener("click", () => {
+      const bib = lastResults.epmc.map((r, i) => `@article{epmc_${r.pmid || i},\n  title={${r.title || ""}},\n  author={${r.authorString || ""}},\n  year={${r.pubYear || ""}}\n}`).join("\n\n");
+      const blob = new Blob([bib], { type: "text/plain" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "scilens-evidence.bib";
+      a.click();
+    });
+
+    document.getElementById("btn-csv").addEventListener("click", () => {
+      const rows = [["source", "id", "title", "meta"], ...lastResults.epmc.map(r => ["EuropePMC", r.pmid || r.id, `"${(r.title || "").replace(/"/g, '""')}"`, r.pubYear || ""])];
+      const blob = new Blob([rows.map(r => r.join(",")).join("\n")], { type: "text/csv" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "scilens-evidence.csv";
+      a.click();
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("q")) document.getElementById("q").value = params.get("q");
+    runSearch();
+  </script>
+</body>
+</html>
