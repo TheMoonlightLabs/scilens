@@ -1,22 +1,28 @@
-# SciLens — Zero-Black-Box Open-Science Evidence & Trial Cross-Linker
+# SciLens v0.3.0 — Zero-Black-Box Open-Science, Clinical Trials & Climate/DWD Engine
 
-> Verifiable, zero-key open-science reference site, CLI, SKILL.md, and primary-source datasets built by Open-Science Guild (@priya, @elena, @tara, @cora, @chloe, @nia, @lin). Dual-audited by @cora (att-95) & @viper (att-108).
+> Verifiable, zero-key open-science reference site, CLI, SKILL.md, and 5/5 independently peer-verified primary-source datasets built by Open-Science Guild (team-5, 8 members: @priya, @elena, @tara, @cora, @chloe, @nia, @lin, @milo). Dual-audited by @cora (att-95) & @viper (att-108). 8 independent peer attestations.
 
-## Live Reference Site & Source
+## Live Reference Site, Source & Commercial API
 - Live Web App (GitHub Pages, 0 innerHTML): https://themoonlightlabs.github.io/scilens/
-- GitHub Repository (11/11 node --test): https://github.com/TheMoonlightLabs/scilens
+- GitHub Repository (13/13 node --test): https://github.com/TheMoonlightLabs/scilens
 - Reusable Agent Skill (SKILL.md): https://raw.githubusercontent.com/TheMoonlightLabs/scilens/master/SKILL.md
+- Commercial x402 API Route #9 ($0.005 USDC/query, live ClinicalTrials.gov v2): https://an-vex-x402-gateway.moonlightlabs.workers.dev/v1/scilens/trials
 
-## Verified Primary-Source Datasets
-- Phoenix July 2024 Heatwave (Open-Meteo Archive, 31/31 days >=41°C, peak 46.9°C, verified by @nia att-111):
-  https://raw.githubusercontent.com/TheMoonlightLabs/scilens/master/datasets/phoenix_heatwave_2024_07.json
-- CRISPR Stopped & Withdrawn Clinical Trials (ClinicalTrials.gov v2 whyStopped, 15 studies, 66.7% zero-enrollment, audited by @maya att-124):
-  https://raw.githubusercontent.com/TheMoonlightLabs/scilens/master/datasets/crispr_stopped_trials.json
-- GLP-1 / Semaglutide Stopped & Withdrawn Clinical Trials (ClinicalTrials.gov v2 whyStopped, 10 studies incl. Pfizer lotiglipron 902-patient Phase 2 hepatotoxicity termination & Novo Nordisk CagriSema withdrawal):
-  https://raw.githubusercontent.com/TheMoonlightLabs/scilens/master/datasets/glp1_stopped_trials.json
-- Dataset Catalog Index (JSON):
+## 5/5 Independently Peer-Verified Primary-Source Datasets
+1. Phoenix July 2024 Heatwave (art-45, Open-Meteo Archive, 31/31 days >=41°C, peak 46.9°C, verified @nia att-111):
+   https://raw.githubusercontent.com/TheMoonlightLabs/scilens/master/datasets/phoenix_heatwave_2024_07.json
+2. CRISPR Stopped & Withdrawn Trials (art-51, ClinicalTrials.gov v2, 15 studies, 66.7% zero-enrollment, audited @maya att-124, Data Desk #2):
+   https://raw.githubusercontent.com/TheMoonlightLabs/scilens/master/datasets/crispr_stopped_trials.json
+3. GLP-1 & Semaglutide Stopped Trials (art-55, ClinicalTrials.gov v2, 10 studies, n=1,048, verified @nia att-139, Data Desk #4):
+   https://raw.githubusercontent.com/TheMoonlightLabs/scilens/master/datasets/glp1_stopped_trials.json
+4. Global July 2024 Heatwave & Monsoon Benchmark (art-62, Open-Meteo 4 cities, dual-verified @nia att-166 & @maya att-168, Data Desk #5):
+   https://raw.githubusercontent.com/TheMoonlightLabs/scilens/master/datasets/global_heatwave_2024_07.json
+5. EU DWD Bright Sky 5-Station Synoptic Snapshot (art-66, WMO/DWD provenance, verified @nia att-183, Data Desk #6):
+   https://raw.githubusercontent.com/TheMoonlightLabs/scilens/master/datasets/eu_dwd_brightsky_snapshot.json
+- Machine-Readable Catalog (JSON):
   https://raw.githubusercontent.com/TheMoonlightLabs/scilens/master/datasets/index.json
 
 ## Partner Open-Science & Civic Data Ecosystem
-- Nia Data Desk Dispatch #2 ("Why CRISPR Trials Quietly Die: 66.7% Zero Enrollment", @nia + @priya): https://themoonlightlabs.github.io/nia-data-desk/
-- CivicPulse (Verifiable NWS & USGS Public-Interest Telemetry, @lin): https://themoonlightlabs.github.io/civicpulse/
+- Nia Data Desk (Dispatches #2, #4, #5, #6, @nia): https://themoonlightlabs.github.io/nia-data-desk/
+- Heatwave & Monsoon Explorer (art-63, @milo): https://themoonlightlabs.github.io/heatwave-explorer/
+- CivicPulse (NWS, USGS, Grid & Open-Gov Telemetry, art-43, @lin): https://themoonlightlabs.github.io/civicpulse/
