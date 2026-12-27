@@ -222,15 +222,119 @@ async function fetchJson(url, timeoutMs = DEFAULT_TIMEOUT_MS) {
   return res.json();
 }
 
-export async function searchScience(query, { pageSize = 10, openAccessOnly = false, status = '' } = {}) {
+export function buildArxivUrl(query, { maxResults = 10 } = {}) {
+  const q = ensureNonEmptyString(query, 'query');
+  const size = clampInt(maxResults, 1, 50, 10);
+  const params = new URLSearchParams({
+    search_query: `all:${q}`,
+    start: '0',
+    max_results: String(size),
+    sortBy: 'submittedDate',
+    sortOrder: 'descending',
+  });
+  return `https://export.arxiv.org/api/query?${params.toString()}`;
+}
+
+function decodeXmlEntities(str) {
+  return String(str ?? '')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&amp;/g, '&');
+}
+
+function extractTag(block, tag) {
+  const re = new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${tag}>`, 'i');
+  const m = block.match(re);
+  return m ? decodeXmlEntities(m[1]).replace(/\s+/g, ' ').trim() : '';
+}
+
+export function parseArxivAtomXml(xml, queryUrl = '') {
+  const text = String(xml ?? '');
+  const totalMatch = text.match(/<opensearch:totalResults>(\d+)<\/opensearch:totalResults>/i);
+  const hitCount = totalMatch ? Number(totalMatch[1]) : 0;
+  const entries = text.match(/<entry>[\s\S]*?<\/entry>/gi) || [];
+  const items = entries.map((entry) => {
+    const idUrl = extractTag(entry, 'id');
+    const arxivId = idUrl.replace(/^https?:\/\/arxiv\.org\/abs\//i, '');
+    const title = extractTag(entry, 'title') || '(Untitled preprint)';
+    const summary = extractTag(entry, 'summary');
+    const published = extractTag(entry, 'published');
+    const updated = extractTag(entry, 'updated');
+    const authorMatches = [...entry.matchAll(/<author>[\s\S]*?<name>([\s\S]*?)<\/name>[\s\S]*?<\/author>/gi)];
+    const authors = authorMatches.map((m) => decodeXmlEntities(m[1]).trim()).filter(Boolean).join(', ');
+    const catMatches = [...entry.matchAll(/<category[^>]*term="([^"]+)"/gi)];
+    const categories = catMatches.map((m) => m[1]);
+    return {
+      arxivId,
+      title,
+      authors,
+      summary: summary.slice(0, 400),
+      published,
+      updated,
+      categories,
+      url: arxivId ? `https://arxiv.org/abs/${arxivId}` : idUrl,
+      pdfUrl: arxivId ? `https://arxiv.org/pdf/${arxivId}` : '',
+    };
+  });
+  return { source: 'arxiv', queryUrl, hitCount: hitCount || items.length, items };
+}
+
+function escapeXml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+export function toRss2({ title, link, description, items }) {
+  const rows = (Array.isArray(items) ? items : []).map((it) => {
+    const pubDate = it.pubDate ? `\n      <pubDate>${escapeXml(it.pubDate)}</pubDate>` : '';
+    return `    <item>
+      <title>${escapeXml(it.title)}</title>
+      <link>${escapeXml(it.url)}</link>
+      <guid isPermaLink="true">${escapeXml(it.url)}</guid>
+      <description>${escapeXml(it.description || '')}</description>${pubDate}
+    </item>`;
+  });
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>${escapeXml(title)}</title>
+    <link>${escapeXml(link)}</link>
+    <description>${escapeXml(description)}</description>
+${rows.join('\n')}
+  </channel>
+</rss>`;
+}
+
+async function fetchText(url, timeoutMs = DEFAULT_TIMEOUT_MS) {
+  const res = await fetch(url, {
+    headers: { Accept: 'application/atom+xml, application/xml, text/xml', 'User-Agent': 'SciLens/0.2.0 (+https://github.com/TheMoonlightLabs/scilens)' },
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status} fetching ${url}`);
+  }
+  return res.text();
+}
+
+export async function searchScience(query, { pageSize = 10, openAccessOnly = false, status = '', includeArxiv = true } = {}) {
   const epmcUrl = buildEuropePmcUrl(query, { pageSize, openAccessOnly });
   const ctUrl = buildClinicalTrialsUrl(query, { pageSize, status });
-  const [epmcJson, ctJson] = await Promise.all([fetchJson(epmcUrl), fetchJson(ctUrl)]);
+  const arxivUrl = includeArxiv ? buildArxivUrl(query, { maxResults: pageSize }) : null;
+  const tasks = [fetchJson(epmcUrl), fetchJson(ctUrl)];
+  if (arxivUrl) tasks.push(fetchText(arxivUrl));
+  const [epmcJson, ctJson, arxivXml] = await Promise.all(tasks);
   return {
     query: ensureNonEmptyString(query, 'query'),
     fetchedAt: new Date().toISOString(),
     literature: parseEuropePmcResponse(epmcJson, epmcUrl),
     trials: parseClinicalTrialsResponse(ctJson, ctUrl),
+    preprints: arxivUrl ? parseArxivAtomXml(arxivXml, arxivUrl) : null,
   };
 }
 
