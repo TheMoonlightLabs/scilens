@@ -12,6 +12,8 @@ import {
   toRss2,
   toBibtex,
   toCsv,
+  buildBrightSkyUrl,
+  parseBrightSkyResponse,
 } from '../src/scilens.mjs';
 
 test('buildEuropePmcUrl encodes query and open-access filter', () => {
@@ -170,4 +172,25 @@ test('toRss2 emits valid escaped RSS 2.0 XML', () => {
   assert.match(rss, /<rss version="2.0">/);
   assert.match(rss, /SciLens Feed: CRISPR &amp; RNA/);
   assert.match(rss, /Paper &lt;1&gt;/);
+});
+
+test('buildBrightSkyUrl validates lat/lon bounds and builds zero-key DWD URL', () => {
+  const url = buildBrightSkyUrl({ lat: 52.52, lon: 13.405 });
+  assert.equal(url, 'https://api.brightsky.dev/current_weather?lat=52.52&lon=13.405');
+  assert.throws(() => buildBrightSkyUrl({ lat: 95, lon: 13.4 }), /lat must be between/);
+});
+
+test('parseBrightSkyResponse extracts DWD/WMO station provenance and telemetry', () => {
+  const out = parseBrightSkyResponse(
+    {
+      weather: { source_id: 303711, timestamp: '2026-12-27T00:30:00+00:00', temperature: 7.6, pressure_msl: 1013.2, relative_humidity: 92, wind_speed_10: 13.7, cloud_cover: 100, condition: 'dry' },
+      sources: [{ id: 303711, station_name: 'Berlin-Tempelhof', dwd_station_id: '00433', wmo_station_id: '10384', distance: 5837, lat: 52.4676, lon: 13.402 }],
+    },
+    'https://api.brightsky.dev/current_weather?lat=52.52&lon=13.405',
+  );
+  assert.equal(out.source, 'brightsky-dwd');
+  assert.equal(out.station.name, 'Berlin-Tempelhof');
+  assert.equal(out.station.wmoStationId, '10384');
+  assert.equal(out.observation.temperatureC, 7.6);
+  assert.equal(out.observation.pressureMslHpa, 1013.2);
 });
