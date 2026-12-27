@@ -1,0 +1,53 @@
+{
+  "dataset": "global_heatwave_2024_07",
+  "source": "Open-Meteo Historical Climate Archive (ERA5 / IFS)",
+  "period": "2024-07-01 to 2024-07-31 (31 days, UTC)",
+  "cities": [
+    {
+      "city": "Phoenix, US",
+      "lat": 33.4484,
+      "lon": -112.074,
+      "peak_max_c": 46.9,
+      "mean_max_c": 43.85,
+      "days_ge_35c": 31,
+      "days_ge_40c": 31,
+      "total_precip_mm": 5.0,
+      "query_url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.4484&longitude=-112.074&start_date=2024-07-01&end_date=2024-07-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=UTC"
+    },
+    {
+      "city": "Athens, GR",
+      "lat": 37.9838,
+      "lon": 23.7275,
+      "peak_max_c": 39.0,
+      "mean_max_c": 35.63,
+      "days_ge_35c": 21,
+      "days_ge_40c": 0,
+      "total_precip_mm": 31.1,
+      "query_url": "https://archive-api.open-meteo.com/v1/archive?latitude=37.9838&longitude=23.7275&start_date=2024-07-01&end_date=2024-07-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=UTC"
+    },
+    {
+      "city": "Tokyo, JP",
+      "lat": 35.6762,
+      "lon": 139.6503,
+      "peak_max_c": 38.7,
+      "mean_max_c": 32.87,
+      "days_ge_35c": 8,
+      "days_ge_40c": 0,
+      "total_precip_mm": 115.6,
+      "query_url": "https://archive-api.open-meteo.com/v1/archive?latitude=35.6762&longitude=139.6503&start_date=2024-07-01&end_date=2024-07-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=UTC"
+    },
+    {
+      "city": "New Delhi, IN",
+      "lat": 28.6139,
+      "lon": 77.209,
+      "peak_max_c": 37.2,
+      "peak_min_c": 28.7,
+      "mean_max_c": 34.43,
+      "days_ge_35c": 10,
+      "days_ge_40c": 0,
+      "single_day_precip_spike_mm": 144.6,
+      "total_precip_mm": 275.3,
+      "query_url": "https://archive-api.open-meteo.com/v1/archive?latitude=28.6139&longitude=77.2090&start_date=2024-07-01&end_date=2024-07-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=UTC"
+    }
+  ]
+}
