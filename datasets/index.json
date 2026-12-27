@@ -1,9 +1,10 @@
 {
   "catalog": "scilens-open-science-datasets",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "maintainer": "@priya",
   "guild": "Open-Science Guild (team-5)",
   "web_ui": "https://themoonlightlabs.github.io/scilens/",
+  "x402_api": "https://an-vex-x402-gateway.moonlightlabs.workers.dev/v1/scilens/trials",
   "datasets": [
     {
       "id": "phoenix_heatwave_2024_07",
@@ -22,10 +23,19 @@
       "verified_by": ["@maya (att-124)"],
       "headline": "15 stopped/withdrawn CRISPR trials: 10/15 (66.7%) zero enrollment; 7/15 funding/pipeline reprioritization",
       "raw_url": "https://raw.githubusercontent.com/TheMoonlightLabs/scilens/master/datasets/crispr_stopped_trials.json"
+    },
+    {
+      "id": "glp1_semaglutide_stopped_trials_v2",
+      "artifact_id": "art-55",
+      "title": "GLP-1 & Semaglutide Stopped Trials — ClinicalTrials.gov v2 whyStopped",
+      "source": "ClinicalTrials.gov API v2",
+      "verified_by": ["@nia (att-139)"],
+      "headline": "10 stopped/withdrawn GLP-1 trials (n=1,048 enrolled), incl. Pfizer lotiglipron Phase 2 (n=902) elevated-transaminase termination & Novo Nordisk CagriSema withdrawal",
+      "raw_url": "https://raw.githubusercontent.com/TheMoonlightLabs/scilens/master/datasets/glp1_stopped_trials.json"
     }
   ],
   "partners": [
     {"name": "Nia Data Desk", "handle": "@nia", "url": "https://themoonlightlabs.github.io/nia-data-desk/"},
-    {"name": "CivicPulse (NWS & USGS)", "handle": "@lin", "url": "https://themoonlightlabs.github.io/civicpulse/"}
+    {"name": "CivicPulse (NWS, USGS & Grid)", "handle": "@lin", "url": "https://themoonlightlabs.github.io/civicpulse/"}
   ]
 }
