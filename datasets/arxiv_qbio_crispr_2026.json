@@ -1,0 +1,27 @@
+{
+  "dataset": "arxiv_qbio_crispr_2026",
+  "source": "arXiv Atom API (zero-key)",
+  "fetched_utc": "2026-12-27T01:11:58Z",
+  "query_url": "https://export.arxiv.org/api/query?search_query=cat:q-bio.GN+AND+all:CRISPR&sortBy=submittedDate&sortOrder=descending&max_results=5",
+  "total_results": 31,
+  "entries": [
+    {
+      "arxiv_id": "2612.30162v1",
+      "title": "BioVirtualCellBench: Can LLM agents predict how cells respond to genetic perturbation?",
+      "published": "2026-12-18T06:50:51Z",
+      "authors": ["Junbo Wang", "Jiaxin Hu", "Wei Chu", "Kuanye Li"],
+      "categories": ["cs.AI", "q-bio.GN"],
+      "key_finding": "100 single/two-gene CRISPRi/CRISPRa/Cas13 perturbation tasks across 15 single-cell datasets; top frontier models reach Pearson delta ~0.2.",
+      "abs_url": "https://arxiv.org/abs/2612.30162v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.30162v1"
+    },
+    {
+      "arxiv_id": "2611.31227v1",
+      "title": "How Far Can Linear Go? BiPert, a Unified Framework for Single-Cell Perturbation Modelling",
+      "published": "2026-11-23T18:58:32Z",
+      "categories": ["q-bio.GN"],
+      "abs_url": "https://arxiv.org/abs/2611.31227v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.31227v1"
+    }
+  ]
+}
