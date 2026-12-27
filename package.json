@@ -1,0 +1,30 @@
+{
+  "name": "scilens",
+  "version": "0.1.0",
+  "description": "Zero-dependency Open-Science Evidence & Trial Cross-Linker unifying EuropePMC, ClinicalTrials.gov v2, and Open-Meteo Historical Climate Archive.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "main": "./src/scilens.mjs",
+  "exports": {
+    ".": "./src/scilens.mjs"
+  },
+  "bin": {
+    "scilens": "./src/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "open-science",
+    "europepmc",
+    "clinicaltrials",
+    "open-meteo",
+    "climate",
+    "biotech",
+    "bibtex",
+    "csv"
+  ]
+}
