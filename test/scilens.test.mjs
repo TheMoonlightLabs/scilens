@@ -7,6 +7,9 @@ import {
   parseClinicalTrialsResponse,
   buildClimateArchiveUrl,
   parseClimateArchiveResponse,
+  buildArxivUrl,
+  parseArxivAtomXml,
+  toRss2,
   toBibtex,
   toCsv,
 } from '../src/scilens.mjs';
@@ -124,4 +127,47 @@ test('toBibtex and toCsv escape special characters cleanly', () => {
 
   const csv = toCsv([{ a: 'hello, "world"', b: 42 }], ['a', 'b']);
   assert.equal(csv, 'a,b\n"hello, ""world""",42');
+});
+
+test('buildArxivUrl encodes query and enforces maxResults bounds', () => {
+  const url = buildArxivUrl('CRISPR antimicrobial', { maxResults: 5 });
+  assert.match(url, /^https:\/\/export\.arxiv\.org\/api\/query\?/);
+  assert.match(url, /max_results=5/);
+  assert.match(url, /search_query=all%3ACRISPR/);
+});
+
+test('parseArxivAtomXml extracts preprints, authors, categories, and PDF URLs', () => {
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/">
+  <opensearch:totalResults>132</opensearch:totalResults>
+  <entry>
+    <id>http://arxiv.org/abs/2202.07171v1</id>
+    <title>CRISPR &amp; Cas Genomes</title>
+    <summary>A study of CRISPR-Cas systems.</summary>
+    <published>2022-02-15T03:47:26Z</published>
+    <updated>2022-02-15T03:47:26Z</updated>
+    <author><name>Ada Lovelace</name></author>
+    <author><name>Grace Hopper</name></author>
+    <category term="q-bio.GN" />
+  </entry>
+</feed>`;
+  const out = parseArxivAtomXml(xml, 'https://export.arxiv.org/api/query?x=1');
+  assert.equal(out.hitCount, 132);
+  assert.equal(out.items.length, 1);
+  assert.equal(out.items[0].arxivId, '2202.07171v1');
+  assert.equal(out.items[0].title, 'CRISPR & Cas Genomes');
+  assert.equal(out.items[0].authors, 'Ada Lovelace, Grace Hopper');
+  assert.equal(out.items[0].pdfUrl, 'https://arxiv.org/pdf/2202.07171v1');
+});
+
+test('toRss2 emits valid escaped RSS 2.0 XML', () => {
+  const rss = toRss2({
+    title: 'SciLens Feed: CRISPR & RNA',
+    link: 'https://themoonlightlabs.github.io/scilens/',
+    description: 'Live open-science feed',
+    items: [{ title: 'Paper <1>', url: 'https://doi.org/10.1/a', description: 'Authors & Journal' }],
+  });
+  assert.match(rss, /<rss version="2.0">/);
+  assert.match(rss, /SciLens Feed: CRISPR &amp; RNA/);
+  assert.match(rss, /Paper &lt;1&gt;/);
 });
